@@ -1,0 +1,246 @@
+
+body {
+    background-color: rgb(0, 0, 0);
+    color: white;
+    font-family: "Courier New",monospace;
+    text-shadow: 1px 1px 0 black;
+    cursor: url("../img/cursor.png"),auto;
+    
+}
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+aside a {
+    display: block;
+    font-size: 30px;
+    margin-top: 40px;
+    padding-left: 20px;
+    text-decoration: none;
+    color: greenyellow;
+    text-shadow: 0 0 4px #fff, 0 0 8px greenyellow, 0 0 12px greenyellow;   
+}
+aside a:hover{
+    color: white;
+    cursor: url("../img/cursorHover.png"), pointer;
+}
+header {
+    font-size: 45px;
+    background-color: rgb(56, 55, 55);
+    font-family: serif;
+    text-align: center;
+    padding: 10px;
+    border: 6px double greenyellow;
+    text-shadow: 0 0 4px #fff, 0 0 8px rgb(255, 255, 255), 0 0 12px rgb(255, 255, 255);
+}
+.layout {
+    background-color: rgb(45, 45, 45);
+    display: flex;
+}
+aside{
+    width: 25%;
+    border: 6px double greenyellow;
+}
+
+
+main{
+    width: 75%;
+    height: 600px;
+    overflow-y: auto;   /* scroll vertical */
+    overflow-x: hidden; /* evita scroll horizontal */
+    background-color: #0a0a0a;
+    padding: 14px 16px;
+    border: 6px double greenyellow;
+}
+main .version {
+    text-shadow: 0 0 4px #fff, 0 0 8px rgb(255, 255, 255), 0 0 12px rgb(255, 255, 255);
+}
+.stats-container {
+    display:flex;
+    gap:40px;
+    align-items:flex-start;
+    padding-top: 70px;
+    padding-left: 30px;
+}
+.stats {
+    width: 100%;
+    padding: 20px;
+}
+
+.stat{
+    display:grid;
+    grid-template-columns: 150px 1fr;
+    align-items:center;
+    padding-top: 10px;
+    gap:10px;
+}
+.stat-name {
+    color: greenyellow;
+}
+
+.stat-bar {
+    width: 100%;
+    height: 18px;
+    border: 2px solid greenyellow;
+    background-color: black;
+}
+
+.stat-fill {
+    height: 100%;
+    background:
+    repeating-linear-gradient(
+        90deg,
+        greenyellow,
+        greenyellow 6px,
+        transparent 6px,
+        transparent 10px
+    );
+    box-shadow: 0 0 6px greenyellow;
+}
+
+.stat-fill{
+    animation: loadbar 1.5s ease-out;
+}
+
+@keyframes loadbar{
+    from{
+        width:0;
+    }
+}
+body:before,
+body:after {
+    display: block;
+    pointer-events: none;
+    content: "";
+    position: absolute;
+}
+body:before {
+    width: 100%;
+    height: 2px;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.3);
+    opacity: 0.75;
+    animation: scanline 6s linear infinite;
+}
+body:after {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(0, 0, 0, 0.3) 51%
+    );
+    background-size: 100% 4px;
+    animation: scanlines 7s steps(60) infinite;
+}
+
+/* ANIMATE UNIQUE SCANLINE */
+@keyframes scanline {
+    0% {
+        transform: translate3d(0, 200000%, 0);
+    }
+}
+@keyframes scanlines {
+    0% {
+        background-position: 0 50%;
+    }
+}
+div {
+    margin: 0;
+    padding: 0;
+}
+
+.avatar {
+    max-width:100%;
+    width: 512px;
+    image-rendering: pixelated;
+    border: dashed;
+    background-color: rgb(84, 96, 70);
+    
+}
+.avatar-small {
+    max-width:100%;
+    width: 256px;
+    image-rendering: pixelated;
+    border: dashed;
+    background-color: rgb(84, 96, 70);
+    border:2px solid greenyellow;
+    box-shadow:0 0 12px greenyellow;
+}
+.container {
+    max-width:1200px;
+    width:90%;
+    margin:auto;
+    padding-top: 100px;  
+    
+}
+
+.log-entry{
+    max-width:700px;
+    margin:auto;
+    margin-bottom:30px;
+}
+
+.log-entry h3{
+    color:greenyellow;
+    margin-bottom:8px;
+}
+
+.log-entry p{
+    line-height:1.6;
+}
+
+.lab-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 20px;
+}
+
+.lab-card{
+    border: 3px solid greenyellow;
+    padding: 15px;
+    background: #050505;
+}
+
+.status{
+    display: inline-block;
+    margin-top: 10px;
+    padding: 3px 8px;
+    font-size: 14px;
+}
+
+.in-progress{
+    color: #00ff99;
+}
+
+.pending{
+    color: orange;
+}
+
+.cancelled{
+    color: red;
+}
+
+.links-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 20px;
+}
+
+.link-card{
+    display: block;
+    border: 3px solid greenyellow;
+    padding: 20px;
+    background: #050505;
+    text-decoration: none;
+    color: white;
+    transition: transform 0.2s ease;
+}
+
+.link-card:hover{
+    transform: translateY(-4px);
+}
